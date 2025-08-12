@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - John Doe Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('index') }}#about">About</a></li>
+                <li><a href="{{ url_for('index') }}#skills">Skills</a></li>
+                <li><a href="{{ url_for('index') }}#projects">Projects</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section" style="margin-top: 100px;">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <div class="contact-form">
+                    <p style="text-align: center; margin-bottom: 30px; color: #666;">
+                        Have a project in mind? I'd love to hear about it. Send me a message and I'll get back to you as soon as possible.
+                    </p>
+                    
+                    <form method="POST" action="{{ url_for('contact') }}">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="What's this about?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell me about your project or just say hello!" required></textarea>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div style="text-align: center; margin-top: 50px;">
+                    <h3 style="margin-bottom: 20px; color: #667eea;">Other Ways to Reach Me</h3>
+                    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                        <div>
+                            <h4>Email</h4>
+                            <p>tembhekarruchi@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>9172815973</p>
+                        </div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Nagpur, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Ruchi Tembhekar. All rights reserved. | Built with Flask</p>
+        </div>
+    </footer>
+</body>
+</html>
